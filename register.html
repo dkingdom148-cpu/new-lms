@@ -1,0 +1,1401 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Register for EduElite Academy — Create your student account to access premium A/L classes." />
+  <title>Student Registration | EduElite Academy</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+
+  <style>
+  /* ══════════════════════════════════════════════════════════
+     RESET + CSS VARIABLES
+  ══════════════════════════════════════════════════════════ */
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  /* ── Critical fix: prevent display:flex/block from overriding [hidden] ── */
+  [hidden] { display: none !important; }
+
+  :root {
+    --bg:        #000000;
+    --surface:   #121212;
+    --surface2:  #181818;
+    --border:    rgba(255,255,255,0.10);
+    --text:      #f0f0f0;
+    --muted:     #9a9a9a;
+    --primary:   #8B0000;
+    --primary-lt:#c0392b;
+    --accent:    #e53935;
+    --green:     #00c07a;
+    --red:       #e53935;
+    --ff-d: 'Outfit', sans-serif;
+    --ff-b: 'Inter',  sans-serif;
+    --r-sm: 8px; --r-md: 12px; --r-lg: 18px; --r-xl: 24px; --r-2xl: 32px;
+    --tr: 0.22s ease;
+  }
+  body.light {
+    --bg:       #f5f5f7;
+    --surface:  #ffffff;
+    --surface2: #f0f0f2;
+    --border:   rgba(0,0,0,0.10);
+    --text:     #111111;
+    --muted:    #666666;
+  }
+
+  body {
+    font-family: var(--ff-b);
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100dvh;
+    transition: background 0.4s, color 0.4s;
+  }
+  body::before {
+    content: '';
+    position: fixed; inset: 0; z-index: 0; pointer-events: none;
+    background:
+      radial-gradient(ellipse 60% 50% at 10% 5%,  rgba(139,0,0,0.20) 0%, transparent 65%),
+      radial-gradient(ellipse 45% 40% at 88% 88%, rgba(229,57,53,0.10) 0%, transparent 65%);
+  }
+
+  /* ══════════════════════════════════════════════════════════
+     TOPBAR
+  ══════════════════════════════════════════════════════════ */
+  .topbar {
+    position: sticky; top: 0; z-index: 200;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0.85rem 2rem;
+    background: rgba(0,0,0,0.88);
+    backdrop-filter: blur(20px);
+    border-bottom: 1px solid var(--border);
+  }
+  body.light .topbar { background: rgba(255,255,255,0.92); }
+
+  .topbar-brand {
+    display: flex; align-items: center; gap: 0.5rem;
+    text-decoration: none; font-family: var(--ff-d);
+    font-weight: 800; font-size: 1.1rem; color: var(--text);
+  }
+  .topbar-right { display: flex; align-items: center; gap: 1rem; }
+  .topbar-signin { font-size: 0.84rem; color: var(--muted); }
+  .topbar-signin a { color: var(--primary-lt); font-weight: 600; text-decoration: none; }
+  .topbar-signin a:hover { color: var(--accent); }
+
+  .theme-btn {
+    display: flex; align-items: center; justify-content: center;
+    width: 36px; height: 36px; border-radius: 50%;
+    border: 1px solid var(--border); background: var(--surface2);
+    color: var(--muted); cursor: pointer;
+    transition: background var(--tr), color var(--tr);
+  }
+  .theme-btn:hover { background: var(--primary); color: #fff; border-color: transparent; }
+  .theme-btn svg { width: 16px; height: 16px; }
+  .icon-sun  { display: block; }
+  .icon-moon { display: none; }
+  body.light .icon-sun  { display: none; }
+  body.light .icon-moon { display: block; }
+
+  /* ══════════════════════════════════════════════════════════
+     LAYOUT
+  ══════════════════════════════════════════════════════════ */
+  main { position: relative; z-index: 1; padding: 2.5rem 1.2rem 4rem; }
+  .reg-wrap { width: 100%; max-width: 680px; margin: 0 auto; }
+
+  /* ══════════════════════════════════════════════════════════
+     PROGRESS STEPPER
+  ══════════════════════════════════════════════════════════ */
+  .step-bar {
+    display: flex; align-items: flex-start; justify-content: center;
+    margin-bottom: 2.2rem;
+  }
+  .step-node { display: flex; flex-direction: column; align-items: center; gap: 0.45rem; }
+  .step-circle {
+    width: 42px; height: 42px; border-radius: 50%;
+    background: var(--surface2); border: 2px solid var(--border);
+    display: flex; align-items: center; justify-content: center;
+    font-family: var(--ff-d); font-weight: 700; font-size: 0.88rem;
+    color: var(--muted); transition: all 0.35s ease; position: relative; z-index: 1;
+  }
+  .step-circle.is-active {
+    background: var(--primary); border-color: var(--primary); color: #fff;
+    box-shadow: 0 0 0 5px rgba(139,0,0,0.22);
+  }
+  .step-circle.is-done { background: var(--green); border-color: var(--green); color: #fff; }
+  .step-lbl { font-size: 0.7rem; font-weight: 500; color: var(--muted); text-align: center; white-space: nowrap; }
+  .step-lbl.is-active { color: var(--text); font-weight: 700; }
+  .step-connector {
+    flex: 1; height: 2px; background: var(--border);
+    margin: 0 2px; margin-bottom: 1.55rem; min-width: 18px;
+    transition: background 0.35s;
+  }
+  .step-connector.is-done { background: var(--green); }
+
+  /* ══════════════════════════════════════════════════════════
+     CARD
+  ══════════════════════════════════════════════════════════ */
+  .reg-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--r-2xl);
+    box-shadow: 0 28px 70px rgba(0,0,0,0.65), 0 0 0 1px rgba(255,255,255,0.04);
+    overflow: hidden;
+  }
+  .reg-card::before {
+    content: ''; display: block; height: 3px;
+    background: linear-gradient(90deg, var(--primary), var(--accent));
+  }
+
+  /* ══════════════════════════════════════════════════════════
+     STEP PANELS
+  ══════════════════════════════════════════════════════════ */
+  .step-panel { display: none; }
+  .step-panel.is-active { display: block; animation: fadeUp 0.3s ease; }
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(14px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  .panel-head {
+    padding: 1.8rem 2rem 1rem;
+    border-bottom: 1px solid var(--border);
+  }
+  .panel-tag {
+    font-size: 0.72rem; font-weight: 700; text-transform: uppercase;
+    letter-spacing: 0.12em; color: var(--primary-lt); margin-bottom: 0.3rem;
+  }
+  .panel-title { font-family: var(--ff-d); font-size: 1.45rem; font-weight: 800; color: var(--text); }
+  .panel-sub   { font-size: 0.83rem; color: var(--muted); margin-top: 0.3rem; }
+  .req-note    { color: var(--accent); }
+
+  .panel-body { padding: 1.6rem 2rem 0.8rem; }
+
+  /* ══════════════════════════════════════════════════════════
+     FORM GRID
+  ══════════════════════════════════════════════════════════ */
+  .fgrid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+  .fcol-full { grid-column: 1 / -1; }
+  @media (max-width: 560px) { .fgrid { grid-template-columns: 1fr; } }
+
+  /* ══════════════════════════════════════════════════════════
+     FIELD
+  ══════════════════════════════════════════════════════════ */
+  .field { display: flex; flex-direction: column; gap: 0.38rem; }
+  .field-label {
+    font-size: 0.77rem; font-weight: 600; text-transform: uppercase;
+    letter-spacing: 0.08em; color: var(--muted);
+    display: flex; align-items: center; gap: 0.3rem;
+  }
+  .req  { color: var(--accent); font-size: 0.9em; }
+  .opt  { color: var(--muted); font-size: 0.75em; font-weight: 400; text-transform: none; letter-spacing: 0; opacity: 0.8; }
+
+  /* Input / Select shared */
+  .inp, .sel, .txta {
+    width: 100%;
+    padding: 0.76rem 1rem 0.76rem 2.65rem;
+    background: var(--surface2);
+    border: 1.5px solid var(--border);
+    border-radius: var(--r-md);
+    color: var(--text);
+    font-family: var(--ff-b); font-size: 0.93rem;
+    outline: none;
+    transition: border-color var(--tr), box-shadow var(--tr), background var(--tr);
+  }
+  body.light .inp, body.light .sel, body.light .txta {
+    background: #f2f2f4; border-color: #ddd; color: #111;
+  }
+  .inp::placeholder, .txta::placeholder { color: var(--muted); opacity: 0.55; }
+  .inp:focus, .sel:focus, .txta:focus {
+    border-color: var(--primary);
+    background: rgba(139,0,0,0.06);
+    box-shadow: 0 0 0 3px rgba(139,0,0,0.14);
+  }
+  body.light .inp:focus, body.light .sel:focus, body.light .txta:focus {
+    background: #fff;
+  }
+  .field.has-err .inp,
+  .field.has-err .sel,
+  .field.has-err .txta {
+    border-color: var(--red);
+    box-shadow: 0 0 0 3px rgba(229,57,53,0.14);
+  }
+
+  /* Select dropdown styling */
+  .sel {
+    appearance: none; cursor: pointer;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none'%3E%3Cpath d='M4 6l4 4 4-4' stroke='%239a9a9a' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 0.9rem center;
+    background-size: 16px;
+    padding-right: 2.5rem;
+  }
+  .sel option { background: var(--surface); color: var(--text); }
+  body.light .sel option { background: #fff; color: #111; }
+
+  /* Textarea */
+  .txta {
+    padding-left: 1rem;
+    resize: vertical;
+    min-height: 88px;
+    line-height: 1.55;
+  }
+
+  /* Date input */
+  input[type="date"].inp { color-scheme: dark; }
+  body.light input[type="date"].inp { color-scheme: light; }
+
+  /* Icon wrapper */
+  .inp-wrap { position: relative; display: flex; align-items: center; }
+  .inp-ico {
+    position: absolute; left: 0.85rem; z-index: 1;
+    color: var(--muted); line-height: 0; pointer-events: none;
+    transition: color var(--tr);
+  }
+  .inp-ico svg { width: 17px; height: 17px; }
+  .inp-wrap:focus-within .inp-ico { color: var(--primary-lt); }
+
+  /* Eye toggle */
+  .eye-btn {
+    position: absolute; right: 0.75rem;
+    background: none; border: none; cursor: pointer;
+    color: var(--muted); line-height: 0; padding: 0.2rem;
+    transition: color var(--tr);
+  }
+  .eye-btn:hover { color: var(--primary-lt); }
+  .eye-btn svg { width: 17px; height: 17px; }
+
+  /* Field error text */
+  .field-err { font-size: 0.75rem; color: #ff7a7a; min-height: 1em; }
+  body.light .field-err { color: #c0392b; }
+
+  /* ══════════════════════════════════════════════════════════
+     PASSWORD STRENGTH
+  ══════════════════════════════════════════════════════════ */
+  .pw-strength { margin-top: 0.4rem; display: none; }
+  .pw-strength.visible { display: block; }
+  .pw-bar-bg { height: 4px; background: var(--border); border-radius: 2px; overflow: hidden; }
+  .pw-bar    { height: 100%; border-radius: 2px; transition: width 0.3s, background 0.3s; }
+  .pw-lbl    { font-size: 0.72rem; margin-top: 0.22rem; color: var(--muted); }
+
+  /* ══════════════════════════════════════════════════════════
+     FILE UPLOAD ZONES
+  ══════════════════════════════════════════════════════════ */
+  .upload-zone {
+    position: relative;
+    border: 2px dashed var(--border);
+    border-radius: var(--r-lg);
+    padding: 1.8rem 1.2rem;
+    text-align: center; cursor: pointer;
+    transition: border-color var(--tr), background var(--tr);
+    overflow: hidden;
+  }
+  .upload-zone:hover, .upload-zone.drag-over {
+    border-color: var(--primary);
+    background: rgba(139,0,0,0.05);
+  }
+  .upload-zone input[type="file"] {
+    position: absolute; inset: 0;
+    opacity: 0; cursor: pointer; font-size: 200px;
+  }
+  .upload-emoji   { font-size: 2.2rem; margin-bottom: 0.55rem; line-height: 1; }
+  .upload-title   { font-weight: 600; color: var(--text); font-size: 0.9rem; margin-bottom: 0.2rem; }
+  .upload-hint    { font-size: 0.76rem; color: var(--muted); }
+  .upload-opt-badge {
+    position: absolute; top: 0.65rem; right: 0.65rem;
+    background: rgba(139,0,0,0.13);
+    color: var(--primary-lt);
+    border: 1px solid rgba(139,0,0,0.28);
+    border-radius: 999px;
+    font-size: 0.65rem; font-weight: 700; padding: 0.12rem 0.5rem;
+    text-transform: uppercase; letter-spacing: 0.06em;
+  }
+  .upload-preview {
+    margin-top: 0.8rem;
+    font-size: 0.8rem; color: var(--green);
+    display: flex; align-items: center; justify-content: center; gap: 0.45rem;
+  }
+  .upload-preview img {
+    width: 56px; height: 56px; object-fit: cover;
+    border-radius: 8px; border: 2px solid var(--green);
+  }
+
+  /* Verification info box */
+  .verify-box {
+    background: rgba(139,0,0,0.07);
+    border: 1px solid rgba(139,0,0,0.22);
+    border-radius: var(--r-md);
+    padding: 1rem 1.2rem;
+    margin-bottom: 1.5rem;
+    display: flex; gap: 0.8rem; align-items: flex-start;
+  }
+  .verify-box-icon { font-size: 1.4rem; flex-shrink: 0; line-height: 1; }
+  .verify-box h4  { font-size: 0.88rem; font-weight: 700; color: var(--text); margin-bottom: 0.25rem; }
+  .verify-box p   { font-size: 0.79rem; color: var(--muted); line-height: 1.55; }
+
+  /* ══════════════════════════════════════════════════════════
+     ALERTS — hidden by default; shown exclusively via JS
+  ══════════════════════════════════════════════════════════ */
+  .alert {
+    display: none;           /* hidden by default */
+    align-items: flex-start; gap: 0.65rem;
+    padding: 0.8rem 1rem; margin: 0 2rem 1rem;
+    border-radius: var(--r-md); font-size: 0.85rem; font-weight: 500;
+  }
+  /* JS adds .is-visible to show exactly one alert at a time */
+  .alert.is-visible { display: flex; }
+  .alert svg { width: 18px; height: 18px; flex-shrink: 0; margin-top: 1px; }
+  .alert-err { background: rgba(229,57,53,0.10); border: 1px solid rgba(229,57,53,0.30); color: #ff7a7a; }
+  .alert-suc { background: rgba(0,192,122,0.10); border: 1px solid rgba(0,192,122,0.30); color: #00c07a; }
+  body.light .alert-err { color: #c0392b; }
+  body.light .alert-suc { color: #1a7a55; }
+
+  /* Terms */
+  .terms-row {
+    display: flex; align-items: flex-start; gap: 0.65rem;
+    font-size: 0.84rem; color: var(--muted); margin-top: 1.2rem;
+  }
+  .terms-row input { accent-color: var(--primary); flex-shrink: 0; margin-top: 2px; }
+  .terms-row a { color: var(--primary-lt); text-decoration: none; }
+  .terms-row a:hover { color: var(--accent); }
+
+  /* ══════════════════════════════════════════════════════════
+     NAVIGATION BUTTONS
+  ══════════════════════════════════════════════════════════ */
+  .reg-nav {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 1.2rem 2rem 1.6rem;
+    border-top: 1px solid var(--border); gap: 1rem;
+  }
+  .btn-back {
+    display: flex; align-items: center; gap: 0.4rem;
+    background: none; border: 1.5px solid var(--border);
+    color: var(--muted); border-radius: var(--r-md);
+    padding: 0.72rem 1.4rem;
+    font-family: var(--ff-d); font-weight: 600; font-size: 0.9rem;
+    cursor: pointer; transition: border-color var(--tr), color var(--tr);
+    visibility: hidden;
+  }
+  .btn-back.show { visibility: visible; }
+  .btn-back:hover { border-color: var(--muted); color: var(--text); }
+
+  /* Single unified primary CTA — label swaps via JS, never two at once */
+  .btn-primary {
+    display: flex; align-items: center; gap: 0.45rem;
+    background: linear-gradient(135deg, var(--primary), #3d0000);
+    color: #fff; border: none; border-radius: var(--r-md);
+    padding: 0.78rem 1.9rem;
+    font-family: var(--ff-d); font-weight: 700; font-size: 0.93rem;
+    letter-spacing: 0.04em; cursor: pointer;
+    transition: transform var(--tr), box-shadow var(--tr), opacity var(--tr);
+    margin-left: auto;
+  }
+  .btn-primary:hover:not(:disabled) {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 26px rgba(139,0,0,0.45);
+  }
+  .btn-primary:disabled { opacity: 0.65; cursor: not-allowed; transform: none; }
+
+  .spin-svg {
+    width: 18px; height: 18px;
+    animation: spin 0.7s linear infinite;
+  }
+  @keyframes spin { to { transform: rotate(360deg); } }
+
+  /* Login link */
+  .login-link-bar {
+    text-align: center;
+    padding: 0 2rem 1.6rem;
+    font-size: 0.84rem; color: var(--muted);
+  }
+  .login-link-bar a { color: var(--primary-lt); font-weight: 600; text-decoration: none; }
+  .login-link-bar a:hover { color: var(--accent); }
+
+  /* ══════════════════════════════════════════════════════════
+     RESPONSIVE
+  ══════════════════════════════════════════════════════════ */
+  @media (max-width: 600px) {
+    .topbar { padding: 0.8rem 1rem; }
+    main { padding: 1.5rem 0.7rem 3rem; }
+    .panel-head { padding: 1.2rem 1.2rem 0.8rem; }
+    .panel-body { padding: 1.2rem 1.2rem 0.6rem; }
+    .reg-nav    { padding: 1rem 1.2rem 1.4rem; }
+    .alert      { margin: 0 1.2rem 1rem; }
+    .login-link-bar { padding: 0 1.2rem 1.3rem; }
+    .step-circle { width: 36px; height: 36px; font-size: 0.8rem; }
+    .step-lbl    { font-size: 0.62rem; }
+    .panel-title { font-size: 1.25rem; }
+  }
+  </style>
+</head>
+<body>
+
+  <!-- ══════════ TOPBAR ══════════ -->
+  <header class="topbar">
+    <a href="index.html" class="topbar-brand">
+      <span style="font-size:1.35rem">📚</span>EduElite Academy
+    </a>
+    <div class="topbar-right">
+      <span class="topbar-signin">Have an account? <a href="index.html">Sign In</a></span>
+      <button class="theme-btn" id="theme-btn" aria-label="Toggle theme">
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="2"/><path d="M12 2v2M12 20v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M2 12h2M20 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none"><path d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <div class="reg-wrap">
+
+      <!-- ══════════ PROGRESS STEPPER ══════════ -->
+      <div class="step-bar" aria-label="Registration steps">
+        <div class="step-node">
+          <div class="step-circle is-active" id="sc-1">1</div>
+          <span class="step-lbl is-active" id="sl-1">Personal</span>
+        </div>
+        <div class="step-connector" id="sline-1"></div>
+        <div class="step-node">
+          <div class="step-circle" id="sc-2">2</div>
+          <span class="step-lbl" id="sl-2">School</span>
+        </div>
+        <div class="step-connector" id="sline-2"></div>
+        <div class="step-node">
+          <div class="step-circle" id="sc-3">3</div>
+          <span class="step-lbl" id="sl-3">Guardian</span>
+        </div>
+        <div class="step-connector" id="sline-3"></div>
+        <div class="step-node">
+          <div class="step-circle" id="sc-4">4</div>
+          <span class="step-lbl" id="sl-4">Address</span>
+        </div>
+        <div class="step-connector" id="sline-4"></div>
+        <div class="step-node">
+          <div class="step-circle" id="sc-5">5</div>
+          <span class="step-lbl" id="sl-5">Verify</span>
+        </div>
+      </div>
+
+      <!-- ══════════ CARD ══════════ -->
+      <div class="reg-card">
+
+        <!-- ════ STEP 1 — Personal Information ════ -->
+        <div class="step-panel is-active" id="sp-1">
+          <div class="panel-head">
+            <div class="panel-tag">Step 1 of 5</div>
+            <h2 class="panel-title">Personal Information</h2>
+            <p class="panel-sub">Fields marked <span class="req">*</span> are required</p>
+          </div>
+          <div class="panel-body">
+            <div class="fgrid">
+
+              <!-- First Name -->
+              <div class="field" id="f-firstname">
+                <label class="field-label" for="firstname">First Name <span class="req">*</span></label>
+                <div class="inp-wrap">
+                  <span class="inp-ico"><svg viewBox="0 0 20 20" fill="none"><circle cx="10" cy="6.5" r="3.5" stroke="currentColor" stroke-width="1.5"/><path d="M2.5 18.5C2.5 14.634 5.91 11.5 10 11.5s7.5 3.134 7.5 7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></span>
+                  <input type="text" id="firstname" name="firstname" class="inp" placeholder="e.g. Arjuna" autocomplete="given-name" required />
+                </div>
+                <span class="field-err" id="e-firstname"></span>
+              </div>
+
+              <!-- Last Name -->
+              <div class="field" id="f-lastname">
+                <label class="field-label" for="lastname">Last Name <span class="req">*</span></label>
+                <div class="inp-wrap">
+                  <span class="inp-ico"><svg viewBox="0 0 20 20" fill="none"><circle cx="10" cy="6.5" r="3.5" stroke="currentColor" stroke-width="1.5"/><path d="M2.5 18.5C2.5 14.634 5.91 11.5 10 11.5s7.5 3.134 7.5 7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></span>
+                  <input type="text" id="lastname" name="lastname" class="inp" placeholder="e.g. Perera" autocomplete="family-name" required />
+                </div>
+                <span class="field-err" id="e-lastname"></span>
+              </div>
+
+              <!-- Email -->
+              <div class="field fcol-full" id="f-email">
+                <label class="field-label" for="email">Email Address <span class="req">*</span></label>
+                <div class="inp-wrap">
+                  <span class="inp-ico"><svg viewBox="0 0 20 20" fill="none"><rect x="2" y="4" width="16" height="13" rx="2" stroke="currentColor" stroke-width="1.5"/><path d="M2 7l8 5 8-5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></span>
+                  <input type="email" id="email" name="email" class="inp" placeholder="you@example.com" autocomplete="email" required />
+                </div>
+                <span class="field-err" id="e-email"></span>
+              </div>
+
+              <!-- Password -->
+              <div class="field" id="f-password">
+                <label class="field-label" for="password">Password <span class="req">*</span></label>
+                <div class="inp-wrap">
+                  <span class="inp-ico"><svg viewBox="0 0 20 20" fill="none"><rect x="3.5" y="9" width="13" height="9.5" rx="2" stroke="currentColor" stroke-width="1.5"/><path d="M7 9V6.5a3 3 0 016 0V9" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></span>
+                  <input type="password" id="password" name="password" class="inp" placeholder="Min. 8 characters" autocomplete="new-password" required />
+                  <button type="button" class="eye-btn" id="eye-password" data-target="password" aria-label="Show password">
+                    <svg class="eye-open" viewBox="0 0 20 20" fill="none"><ellipse cx="10" cy="10" rx="8" ry="5" stroke="currentColor" stroke-width="1.5"/><circle cx="10" cy="10" r="2.5" stroke="currentColor" stroke-width="1.5"/></svg>
+                    <svg class="eye-closed" viewBox="0 0 20 20" fill="none" style="display:none"><path d="M2 2l16 16M8.12 8.12A3 3 0 0111.88 11.88M5 5.5C3.5 6.9 2.5 8.4 2.5 10c0 .6.2 1.3.6 2M15 14.5c1.5-1.4 2.5-2.9 2.5-4.5 0-.6-.2-1.3-.6-2" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+                  </button>
+                </div>
+                <div class="pw-strength" id="pw-strength">
+                  <div class="pw-bar-bg"><div class="pw-bar" id="pw-bar"></div></div>
+                  <div class="pw-lbl" id="pw-lbl"></div>
+                </div>
+                <span class="field-err" id="e-password"></span>
+              </div>
+
+              <!-- Confirm Password -->
+              <div class="field" id="f-confirm">
+                <label class="field-label" for="confirm_password">Confirm Password <span class="req">*</span></label>
+                <div class="inp-wrap">
+                  <span class="inp-ico"><svg viewBox="0 0 20 20" fill="none"><rect x="3.5" y="9" width="13" height="9.5" rx="2" stroke="currentColor" stroke-width="1.5"/><path d="M7 9V6.5a3 3 0 016 0V9" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></span>
+                  <input type="password" id="confirm_password" name="confirm_password" class="inp" placeholder="Repeat password" autocomplete="new-password" required />
+                  <button type="button" class="eye-btn" id="eye-confirm" data-target="confirm_password" aria-label="Show password">
+                    <svg class="eye-open" viewBox="0 0 20 20" fill="none"><ellipse cx="10" cy="10" rx="8" ry="5" stroke="currentColor" stroke-width="1.5"/><circle cx="10" cy="10" r="2.5" stroke="currentColor" stroke-width="1.5"/></svg>
+                    <svg class="eye-closed" viewBox="0 0 20 20" fill="none" style="display:none"><path d="M2 2l16 16M8.12 8.12A3 3 0 0111.88 11.88M5 5.5C3.5 6.9 2.5 8.4 2.5 10c0 .6.2 1.3.6 2M15 14.5c1.5-1.4 2.5-2.9 2.5-4.5 0-.6-.2-1.3-.6-2" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+                  </button>
+                </div>
+                <span class="field-err" id="e-confirm"></span>
+              </div>
+
+              <!-- Contact Number -->
+              <div class="field" id="f-phone">
+                <label class="field-label" for="phone">Contact Number <span class="req">*</span></label>
+                <div class="inp-wrap">
+                  <span class="inp-ico"><svg viewBox="0 0 20 20" fill="none"><path d="M5 3h2l1.5 4-1.5 1.5c.9 1.8 2.2 3.1 4 4L12.5 11 16.5 12.5V14.5A1.5 1.5 0 0115 16C8.373 16 4 11.627 4 5a1.5 1.5 0 012-1.414V3z" stroke="currentColor" stroke-width="1.4"/></svg></span>
+                  <input type="tel" id="phone" name="phone" class="inp" placeholder="+94 77 123 4567" autocomplete="tel" required />
+                </div>
+                <span class="field-err" id="e-phone"></span>
+              </div>
+
+              <!-- WhatsApp -->
+              <div class="field" id="f-whatsapp">
+                <label class="field-label" for="whatsapp">WhatsApp Number <span class="req">*</span></label>
+                <div class="inp-wrap">
+                  <span class="inp-ico"><svg viewBox="0 0 20 20" fill="none"><circle cx="10" cy="10" r="8" stroke="currentColor" stroke-width="1.5"/><path d="M13 7c-1.657 0-3 1.343-3 3s1.343 3 3 3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M7 13c1.657 0 3-1.343 3-3S8.657 7 7 7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></span>
+                  <input type="tel" id="whatsapp" name="whatsapp" class="inp" placeholder="+94 77 123 4567" required />
+                </div>
+                <span class="field-err" id="e-whatsapp"></span>
+              </div>
+
+              <!-- Date of Birth -->
+              <div class="field" id="f-dob">
+                <label class="field-label" for="dob">Date of Birth <span class="req">*</span></label>
+                <div class="inp-wrap">
+                  <span class="inp-ico"><svg viewBox="0 0 20 20" fill="none"><rect x="2" y="4" width="16" height="14" rx="2" stroke="currentColor" stroke-width="1.5"/><path d="M6 2v3M14 2v3M2 9h16" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></span>
+                  <input type="date" id="dob" name="dob" class="inp" required />
+                </div>
+                <span class="field-err" id="e-dob"></span>
+              </div>
+
+              <!-- Gender -->
+              <div class="field" id="f-gender">
+                <label class="field-label" for="gender">Gender <span class="req">*</span></label>
+                <div class="inp-wrap">
+                  <span class="inp-ico"><svg viewBox="0 0 20 20" fill="none"><circle cx="10" cy="8" r="5" stroke="currentColor" stroke-width="1.5"/><path d="M10 13v5M7.5 16h5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></span>
+                  <select id="gender" name="gender" class="sel" required>
+                    <option value="">Select Gender</option>
+                    <option value="Male">Male</option>
+                    <option value="Female">Female</option>
+                  </select>
+                </div>
+                <span class="field-err" id="e-gender"></span>
+              </div>
+
+              <!-- NIC -->
+              <div class="field fcol-full" id="f-nic">
+                <label class="field-label" for="nic">NIC Number <span class="req">*</span></label>
+                <div class="inp-wrap">
+                  <span class="inp-ico"><svg viewBox="0 0 20 20" fill="none"><rect x="2" y="5" width="16" height="11" rx="2" stroke="currentColor" stroke-width="1.5"/><path d="M5 10h4M5 13h8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></span>
+                  <input type="text" id="nic" name="nic" class="inp" placeholder="e.g. 200012345678 or 001234567V" required />
+                </div>
+                <span class="field-err" id="e-nic"></span>
+              </div>
+
+            </div>
+          </div>
+        </div><!-- /step-1 -->
+
+        <!-- ════ STEP 2 — School Information ════ -->
+        <div class="step-panel" id="sp-2">
+          <div class="panel-head">
+            <div class="panel-tag">Step 2 of 5</div>
+            <h2 class="panel-title">School Information</h2>
+            <p class="panel-sub">Tell us about your current academic details</p>
+          </div>
+          <div class="panel-body">
+            <div class="fgrid">
+
+              <!-- School Name -->
+              <div class="field fcol-full" id="f-school">
+                <label class="field-label" for="school">School Name <span class="req">*</span></label>
+                <div class="inp-wrap">
+                  <span class="inp-ico"><svg viewBox="0 0 20 20" fill="none"><path d="M10 2L2 7v1h16V7L10 2z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><rect x="4" y="9" width="2.5" height="8" rx="1" stroke="currentColor" stroke-width="1.3"/><rect x="8.75" y="9" width="2.5" height="8" rx="1" stroke="currentColor" stroke-width="1.3"/><rect x="13.5" y="9" width="2.5" height="8" rx="1" stroke="currentColor" stroke-width="1.3"/><path d="M2 17h16" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></span>
+                  <input type="text" id="school" name="school" class="inp" placeholder="e.g. Dharmaraja College, Kandy" required />
+                </div>
+                <span class="field-err" id="e-school"></span>
+              </div>
+
+              <!-- Grade -->
+              <div class="field" id="f-grade">
+                <label class="field-label" for="grade">Grade / Year <span class="req">*</span></label>
+                <div class="inp-wrap">
+                  <span class="inp-ico"><svg viewBox="0 0 20 20" fill="none"><path d="M5 18V8l5-4 5 4v10M8 18v-5h4v5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                  <select id="grade" name="grade" class="sel" required>
+                    <option value="">Select Grade</option>
+                    <option value="Grade 12">Grade 12</option>
+                    <option value="Grade 13">Grade 13</option>
+                    <option value="Revision">Revision</option>
+                  </select>
+                </div>
+                <span class="field-err" id="e-grade"></span>
+              </div>
+
+              <!-- Stream -->
+              <div class="field" id="f-stream">
+                <label class="field-label" for="stream">Academic Stream <span class="req">*</span></label>
+                <div class="inp-wrap">
+                  <span class="inp-ico"><svg viewBox="0 0 20 20" fill="none"><path d="M3 6h14M3 10h10M3 14h7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></span>
+                  <select id="stream" name="stream" class="sel" required>
+                    <option value="">Select Stream</option>
+                    <option value="Mathematics">Mathematics</option>
+                    <option value="Science">Science</option>
+                    <option value="Commerce">Commerce</option>
+                    <option value="Arts">Arts</option>
+                    <option value="Technology">Technology</option>
+                  </select>
+                </div>
+                <span class="field-err" id="e-stream"></span>
+              </div>
+
+              <!-- Medium -->
+              <div class="field" id="f-medium">
+                <label class="field-label" for="medium">Language Medium <span class="req">*</span></label>
+                <div class="inp-wrap">
+                  <span class="inp-ico"><svg viewBox="0 0 20 20" fill="none"><circle cx="10" cy="10" r="8" stroke="currentColor" stroke-width="1.5"/><path d="M10 2C7.5 5 6.5 7.5 6.5 10s1 5 3.5 8M10 2c2.5 3 3.5 5.5 3.5 8S12.5 18 10 18M2 10h16" stroke="currentColor" stroke-width="1.3"/></svg></span>
+                  <select id="medium" name="medium" class="sel" required>
+                    <option value="">Select Medium</option>
+                    <option value="Sinhala">Sinhala</option>
+                    <option value="English">English</option>
+                    <option value="Tamil">Tamil</option>
+                  </select>
+                </div>
+                <span class="field-err" id="e-medium"></span>
+              </div>
+
+            </div>
+          </div>
+        </div><!-- /step-2 -->
+
+        <!-- ════ STEP 3 — Guardian Information ════ -->
+        <div class="step-panel" id="sp-3">
+          <div class="panel-head">
+            <div class="panel-tag">Step 3 of 5</div>
+            <h2 class="panel-title">Guardian Information</h2>
+            <p class="panel-sub">Parent or guardian contact for urgent communications</p>
+          </div>
+          <div class="panel-body">
+            <div class="fgrid">
+
+              <div class="field fcol-full" id="f-guardian-name">
+                <label class="field-label" for="guardian_name">Guardian / Parent Full Name <span class="req">*</span></label>
+                <div class="inp-wrap">
+                  <span class="inp-ico"><svg viewBox="0 0 20 20" fill="none"><circle cx="10" cy="6.5" r="3.5" stroke="currentColor" stroke-width="1.5"/><path d="M2.5 18.5C2.5 14.634 5.91 11.5 10 11.5s7.5 3.134 7.5 7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></span>
+                  <input type="text" id="guardian_name" name="guardian_name" class="inp" placeholder="Full name of parent or guardian" required />
+                </div>
+                <span class="field-err" id="e-guardian-name"></span>
+              </div>
+
+              <div class="field fcol-full" id="f-guardian-contact">
+                <label class="field-label" for="guardian_contact">Guardian Contact Number <span class="req">*</span></label>
+                <div class="inp-wrap">
+                  <span class="inp-ico"><svg viewBox="0 0 20 20" fill="none"><path d="M5 3h2l1.5 4-1.5 1.5c.9 1.8 2.2 3.1 4 4L12.5 11 16.5 12.5V14.5A1.5 1.5 0 0115 16C8.373 16 4 11.627 4 5a1.5 1.5 0 012-1.414V3z" stroke="currentColor" stroke-width="1.4"/></svg></span>
+                  <input type="tel" id="guardian_contact" name="guardian_contact" class="inp" placeholder="+94 77 987 6543" required />
+                </div>
+                <span class="field-err" id="e-guardian-contact"></span>
+              </div>
+
+            </div>
+          </div>
+        </div><!-- /step-3 -->
+
+        <!-- ════ STEP 4 — Address Details ════ -->
+        <div class="step-panel" id="sp-4">
+          <div class="panel-head">
+            <div class="panel-tag">Step 4 of 5</div>
+            <h2 class="panel-title">Address Details</h2>
+            <p class="panel-sub">Your current residential address in Sri Lanka</p>
+          </div>
+          <div class="panel-body">
+            <div class="fgrid">
+
+              <!-- Street Address -->
+              <div class="field fcol-full" id="f-address">
+                <label class="field-label" for="address">Street Address <span class="req">*</span></label>
+                <textarea id="address" name="address" class="txta" placeholder="No. 1, Main Street, ..." required></textarea>
+                <span class="field-err" id="e-address"></span>
+              </div>
+
+              <!-- City -->
+              <div class="field" id="f-city">
+                <label class="field-label" for="city">City / Town <span class="req">*</span></label>
+                <div class="inp-wrap">
+                  <span class="inp-ico"><svg viewBox="0 0 20 20" fill="none"><path d="M3 18V8l7-5 7 5v10M8 18v-5h4v5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                  <input type="text" id="city" name="city" class="inp" placeholder="e.g. Colombo" required />
+                </div>
+                <span class="field-err" id="e-city"></span>
+              </div>
+
+              <!-- Postal Code -->
+              <div class="field" id="f-postal">
+                <label class="field-label" for="postal_code">Postal Code <span class="req">*</span></label>
+                <div class="inp-wrap">
+                  <span class="inp-ico"><svg viewBox="0 0 20 20" fill="none"><path d="M3 6h14M3 10h10M3 14h7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></span>
+                  <input type="text" id="postal_code" name="postal_code" class="inp" placeholder="e.g. 00100" required />
+                </div>
+                <span class="field-err" id="e-postal"></span>
+              </div>
+
+              <!-- Province -->
+              <div class="field" id="f-province">
+                <label class="field-label" for="province">Province <span class="req">*</span></label>
+                <div class="inp-wrap">
+                  <span class="inp-ico"><svg viewBox="0 0 20 20" fill="none"><path d="M10 18s-7-5.5-7-10a7 7 0 0114 0c0 4.5-7 10-7 10z" stroke="currentColor" stroke-width="1.5"/><circle cx="10" cy="8" r="2.5" stroke="currentColor" stroke-width="1.4"/></svg></span>
+                  <select id="province" name="province" class="sel" required>
+                    <option value="">Select Province</option>
+                    <option value="Western">Western Province</option>
+                    <option value="Central">Central Province</option>
+                    <option value="Southern">Southern Province</option>
+                    <option value="North Western">North Western Province</option>
+                    <option value="Sabaragamuwa">Sabaragamuwa Province</option>
+                    <option value="Eastern">Eastern Province</option>
+                    <option value="Uva">Uva Province</option>
+                    <option value="North Central">North Central Province</option>
+                    <option value="Northern">Northern Province</option>
+                  </select>
+                </div>
+                <span class="field-err" id="e-province"></span>
+              </div>
+
+              <!-- District (filtered by province via JS) -->
+              <div class="field" id="f-district">
+                <label class="field-label" for="district">District <span class="req">*</span></label>
+                <div class="inp-wrap">
+                  <span class="inp-ico"><svg viewBox="0 0 20 20" fill="none"><path d="M10 18s-7-5.5-7-10a7 7 0 0114 0c0 4.5-7 10-7 10z" stroke="currentColor" stroke-width="1.5"/><circle cx="10" cy="8" r="2.5" stroke="currentColor" stroke-width="1.4"/></svg></span>
+                  <select id="district" name="district" class="sel" required>
+                    <option value="">— Select Province First —</option>
+                  </select>
+                </div>
+                <span class="field-err" id="e-district"></span>
+              </div>
+
+            </div>
+          </div>
+        </div><!-- /step-4 -->
+
+        <!-- ════ STEP 5 — Identity Verification ════ -->
+        <div class="step-panel" id="sp-5">
+          <div class="panel-head">
+            <div class="panel-tag">Step 5 of 5</div>
+            <h2 class="panel-title">Identity Verification</h2>
+            <p class="panel-sub">Upload your ID photos — <span style="color:var(--muted)">both fields are optional</span></p>
+          </div>
+          <div class="panel-body">
+
+            <!-- Info Box -->
+            <div class="verify-box">
+              <div class="verify-box-icon">🔒</div>
+              <div>
+                <h4>Why do we need this?</h4>
+                <p>The site admin will review your uploaded ID photos before enrolling you into any course cohort. Files are stored securely and never shared. Uploading now speeds up your manual enrollment review.</p>
+              </div>
+            </div>
+
+            <div class="fgrid">
+
+              <!-- NIC Photo -->
+              <div class="field fcol-full">
+                <label class="field-label">NIC / ID Card Photo <span class="opt">(Optional)</span></label>
+                <div class="upload-zone" id="uz-nic">
+                  <span class="upload-opt-badge">Optional</span>
+                  <input type="file" name="nic_photo" id="nic_photo" accept="image/jpeg,image/png,application/pdf" />
+                  <div class="upload-emoji">🪪</div>
+                  <div class="upload-title">Click or Drag &amp; Drop</div>
+                  <div class="upload-hint">Front &amp; Back of NIC / ID Card · JPG, PNG or PDF · Max 5 MB</div>
+                  <div class="upload-preview" id="pv-nic"></div>
+                </div>
+              </div>
+
+              <!-- Selfie Photo -->
+              <div class="field fcol-full">
+                <label class="field-label">Selfie Holding Your NIC / ID <span class="opt">(Optional)</span></label>
+                <div class="upload-zone" id="uz-selfie">
+                  <span class="upload-opt-badge">Optional</span>
+                  <input type="file" name="selfie_photo" id="selfie_photo" accept="image/jpeg,image/png" />
+                  <div class="upload-emoji">🤳</div>
+                  <div class="upload-title">Click or Drag &amp; Drop</div>
+                  <div class="upload-hint">Clear photo of you holding your ID · JPG or PNG · Max 5 MB</div>
+                  <div class="upload-preview" id="pv-selfie"></div>
+                </div>
+              </div>
+
+            </div>
+
+            <!-- Terms -->
+            <div class="terms-row">
+              <input type="checkbox" id="terms" required />
+              <label for="terms">I agree to the <a href="#">Terms of Service</a> and <a href="#">Privacy Policy</a>. I confirm all information I have provided is accurate and truthful.</label>
+            </div>
+            <span class="field-err" id="e-terms"></span>
+
+          </div>
+        </div><!-- /step-5 -->
+
+
+        <!-- ════ GLOBAL ALERTS — hidden by default via CSS, shown exclusively by JS ════ -->
+        <div class="alert alert-err" id="reg-error" role="alert" aria-live="assertive">
+          <svg viewBox="0 0 20 20" fill="none"><circle cx="10" cy="10" r="8" stroke="currentColor" stroke-width="1.6"/><path d="M10 6v4M10 13.5v.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          <span id="reg-error-text">Something went wrong. Please try again.</span>
+        </div>
+        <div class="alert alert-suc" id="reg-success" role="status" aria-live="polite">
+          <svg viewBox="0 0 20 20" fill="none"><circle cx="10" cy="10" r="8" stroke="currentColor" stroke-width="1.6"/><path d="M6.5 10l2.5 2.5 4.5-5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <span id="reg-success-text">Account created! Redirecting to your dashboard…</span>
+        </div>
+
+        <!-- ════ NAVIGATION — single primary CTA whose label swaps per step ════ -->
+        <div class="reg-nav">
+          <!-- Back button — id="reg-back" -->
+          <button type="button" class="btn-back" id="reg-back" aria-label="Go back">
+            <svg width="15" height="15" viewBox="0 0 15 15" fill="none"><path d="M9 3L5 7.5 9 12" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            Back
+          </button>
+
+          <!--
+            ONE unified primary button.
+            On steps 1-4 its label reads "Continue"  (id semantically acts as continue-btn).
+            On step  5  its label reads "Create Account" (id semantically acts as submit-btn).
+            JS routes clicks based on the current step variable.
+          -->
+          <button type="button" class="btn-primary" id="reg-primary" aria-label="Continue to next step">
+            <span id="reg-primary-lbl">Continue</span>
+            <svg id="reg-primary-arrow" width="15" height="15" viewBox="0 0 15 15" fill="none">
+              <path d="M6 3l4 4.5L6 12" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <svg class="spin-svg" id="reg-spin" viewBox="0 0 20 20" fill="none" style="display:none">
+              <circle cx="10" cy="10" r="7" stroke="currentColor" stroke-width="2.5" stroke-dasharray="22" stroke-dashoffset="6" stroke-linecap="round"/>
+            </svg>
+          </button>
+        </div>
+
+        <!-- Login link -->
+        <div class="login-link-bar">Already have an account? <a href="index.html">Sign In here</a></div>
+
+      </div><!-- /.reg-card -->
+    </div><!-- /.reg-wrap -->
+  </main>
+
+  <script>
+  'use strict';
+
+  /**
+   * ══════════════════════════════════════════════════════
+   *  EduElite Academy — Registration Page JavaScript
+   *  All logic is wrapped in DOMContentLoaded to prevent
+   *  "Cannot read properties of null" errors.
+   * ══════════════════════════════════════════════════════
+   */
+  document.addEventListener('DOMContentLoaded', function () {
+
+    /* ──────────────────────────────────────────────────────
+       CONSTANTS
+    ────────────────────────────────────────────────────── */
+    const THEME_KEY   = 'eduelite-theme';
+    const REDIRECT_URL = 'https://lmstny.free.nf/my/index.php';
+    const TOTAL_STEPS  = 5;
+
+    /* ──────────────────────────────────────────────────────
+       THEME TOGGLE
+    ────────────────────────────────────────────────────── */
+    (function initTheme() {
+      let saved = 'dark';
+      try { saved = localStorage.getItem(THEME_KEY) || 'dark'; } catch (_) {}
+      if (saved === 'light') document.body.classList.add('light');
+    })();
+
+    document.getElementById('theme-btn').addEventListener('click', function () {
+      const isLight = document.body.classList.contains('light');
+      document.body.classList.toggle('light', !isLight);
+      try { localStorage.setItem(THEME_KEY, isLight ? 'dark' : 'light'); } catch (_) {}
+    });
+
+    /* ──────────────────────────────────────────────────────
+       PROVINCE → DISTRICT MAP
+    ────────────────────────────────────────────────────── */
+    const PROV_DIST = {
+      'Western':       ['Colombo', 'Gampaha', 'Kalutara'],
+      'Central':       ['Kandy', 'Matale', 'Nuwara Eliya'],
+      'Southern':      ['Galle', 'Matara', 'Hambantota'],
+      'North Western': ['Kurunegala', 'Puttalam'],
+      'Sabaragamuwa':  ['Ratnapura', 'Kegalle'],
+      'Eastern':       ['Trincomalee', 'Batticaloa', 'Ampara'],
+      'Uva':           ['Badulla', 'Monaragala'],
+      'North Central': ['Anuradhapura', 'Polonnaruwa'],
+      'Northern':      ['Jaffna', 'Kilinochchi', 'Mannar', 'Vavuniya', 'Mullaitivu'],
+    };
+
+    document.getElementById('province').addEventListener('change', function () {
+      const distSel = document.getElementById('district');
+      const dists   = PROV_DIST[this.value] || [];
+      if (dists.length) {
+        distSel.innerHTML =
+          '<option value="" disabled selected>Select District</option>' +
+          dists.map(d => `<option value="${d}">${d}</option>`).join('');
+        distSel.value = '';
+      } else {
+        distSel.innerHTML = '<option value="">— Select Province First —</option>';
+      }
+      clearErr('f-province', 'e-province');
+      clearErr('f-district', 'e-district');
+    });
+
+    /* ──────────────────────────────────────────────────────
+       STEP STATE MACHINE
+    ────────────────────────────────────────────────────── */
+    let currentStep = 1;
+
+    /** Move the wizard to step n, updating UI */
+    function goTo(n) {
+      document.getElementById('sp-' + currentStep).classList.remove('is-active');
+      currentStep = n;
+      document.getElementById('sp-' + currentStep).classList.add('is-active');
+      refreshProgress();
+      refreshNav();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    /** Update the stepper circles/connectors to reflect currentStep */
+    function refreshProgress() {
+      for (let i = 1; i <= TOTAL_STEPS; i++) {
+        const circ = document.getElementById('sc-' + i);
+        const lbl  = document.getElementById('sl-' + i);
+        const line = document.getElementById('sline-' + i);
+        circ.classList.remove('is-active', 'is-done');
+        lbl.classList.remove('is-active');
+        if (i < currentStep) {
+          circ.classList.add('is-done');
+          circ.innerHTML = '&#10003;'; // ✓
+          if (line) line.classList.add('is-done');
+        } else if (i === currentStep) {
+          circ.classList.add('is-active');
+          circ.textContent = String(i);
+          lbl.classList.add('is-active');
+          if (line) line.classList.remove('is-done');
+        } else {
+          circ.textContent = String(i);
+          if (line) line.classList.remove('is-done');
+        }
+      }
+    }
+
+    /**
+     * Update the primary button label and Back visibility.
+     * Steps 1-4 → "Continue"  (with arrow icon)
+     * Step 5     → "Create Account" (no arrow)
+     */
+    function refreshNav() {
+      const backBtn = document.getElementById('reg-back');
+      const lbl     = document.getElementById('reg-primary-lbl');
+      const arrow   = document.getElementById('reg-primary-arrow');
+
+      backBtn.classList.toggle('show', currentStep > 1);
+
+      if (currentStep < TOTAL_STEPS) {
+        lbl.textContent     = 'Continue';
+        arrow.style.display = '';
+      } else {
+        lbl.textContent     = 'Create Account';
+        arrow.style.display = 'none';
+      }
+    }
+
+    /* ──────────────────────────────────────────────────────
+       BUTTON HANDLERS
+       id="reg-primary"  — the single unified Continue/Submit button
+       id="reg-back"     — navigate backwards
+    ────────────────────────────────────────────────────── */
+
+    /** id="continue-btn" — semantic alias (maps to reg-primary on steps 1-4) */
+    document.getElementById('reg-primary').addEventListener('click', function () {
+      if (currentStep < TOTAL_STEPS) {
+        // Continue — validate current step then advance
+        if (validateStep(currentStep)) {
+          goTo(currentStep + 1);
+        }
+      } else {
+        // Final step — submit
+        handleSubmit();
+      }
+    });
+
+    document.getElementById('reg-back').addEventListener('click', function () {
+      if (currentStep > 1) goTo(currentStep - 1);
+    });
+
+    /* ──────────────────────────────────────────────────────
+       VALIDATION HELPERS
+    ────────────────────────────────────────────────────── */
+    /** Get trimmed value of an input by id */
+    function v(id) {
+      const el = document.getElementById(id);
+      return el ? el.value.trim() : '';
+    }
+
+    function setErr(fieldId, errId, msg) {
+      const field = document.getElementById(fieldId);
+      if (field) field.classList.add('has-err');
+      const errEl = document.getElementById(errId);
+      if (errEl) errEl.textContent = msg;
+    }
+
+    function clearErr(fieldId, errId) {
+      const field = document.getElementById(fieldId);
+      if (field) field.classList.remove('has-err');
+      const errEl = document.getElementById(errId);
+      if (errEl) errEl.textContent = '';
+    }
+
+    /**
+     * Validate only the fields visible on step s.
+     * Returns true if all valid, false otherwise.
+     */
+    function validateStep(s) {
+      let ok = true;
+
+      if (s === 1) {
+        // ── Required text/tel fields ──
+        [
+          ['f-firstname', 'e-firstname', 'firstname', 'First name is required.'],
+          ['f-lastname',  'e-lastname',  'lastname',  'Last name is required.'],
+          ['f-phone',     'e-phone',     'phone',     'Contact number is required.'],
+          ['f-whatsapp',  'e-whatsapp',  'whatsapp',  'WhatsApp number is required.'],
+        ].forEach(([fId, eId, inputId, msg]) => {
+          if (!v(inputId)) { setErr(fId, eId, msg); ok = false; } else clearErr(fId, eId);
+        });
+
+        // ── Email ──
+        const email = v('email');
+        if (!email) {
+          setErr('f-email', 'e-email', 'Email address is required.'); ok = false;
+        } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+          setErr('f-email', 'e-email', 'Enter a valid email address (e.g. name@example.com).'); ok = false;
+        } else {
+          clearErr('f-email', 'e-email');
+        }
+
+        // ── Date of Birth ──
+        if (!v('dob')) {
+          setErr('f-dob', 'e-dob', 'Date of birth is required.'); ok = false;
+        } else {
+          clearErr('f-dob', 'e-dob');
+        }
+
+        // ── Gender ──
+        if (!v('gender')) {
+          setErr('f-gender', 'e-gender', 'Please select your gender.'); ok = false;
+        } else {
+          clearErr('f-gender', 'e-gender');
+        }
+
+        // ── Password — minimum 8 characters ──
+        const pw = document.getElementById('password').value;
+        if (!pw || pw.length < 8) {
+          setErr('f-password', 'e-password', 'Password must be at least 8 characters long.'); ok = false;
+        } else {
+          clearErr('f-password', 'e-password');
+        }
+
+        // ── Confirm Password — must match EXACTLY ──
+        const cf = document.getElementById('confirm_password').value;
+        if (!cf) {
+          setErr('f-confirm', 'e-confirm', 'Please confirm your password.'); ok = false;
+        } else if (cf !== pw) {
+          // Intentional exact match — even a trailing space will be caught
+          setErr('f-confirm', 'e-confirm', 'Passwords do not match. Please re-enter your password.'); ok = false;
+        } else {
+          clearErr('f-confirm', 'e-confirm');
+        }
+
+        // ── NIC — strict Sri Lanka validation ──
+        // Old format: exactly 9 digits followed by V, v, X, or x   → e.g. 001234567V
+        // New format: exactly 12 digits                             → e.g. 200012345678
+        const nicVal = v('nic');
+        if (!nicVal) {
+          setErr('f-nic', 'e-nic', 'NIC number is required.'); ok = false;
+        } else if (!/^\d{9}[VvXx]$/.test(nicVal) && !/^\d{12}$/.test(nicVal)) {
+          setErr('f-nic', 'e-nic',
+            'Invalid NIC. Old format: 9 digits + V or X (e.g. 001234567V). New format: 12 digits (e.g. 200012345678).');
+          ok = false;
+        } else {
+          clearErr('f-nic', 'e-nic');
+        }
+      }
+
+      if (s === 2) {
+        [
+          ['f-school',  'e-school',  'school',  'School name is required.'],
+          ['f-grade',   'e-grade',   'grade',   'Please select a grade.'],
+          ['f-stream',  'e-stream',  'stream',  'Please select an academic stream.'],
+          ['f-medium',  'e-medium',  'medium',  'Please select a language medium.'],
+        ].forEach(([fId, eId, inputId, msg]) => {
+          if (!v(inputId)) { setErr(fId, eId, msg); ok = false; } else clearErr(fId, eId);
+        });
+      }
+
+      if (s === 3) {
+        [
+          ['f-guardian-name',    'e-guardian-name',    'guardian_name',    'Guardian name is required.'],
+          ['f-guardian-contact', 'e-guardian-contact', 'guardian_contact', 'Guardian contact number is required.'],
+        ].forEach(([fId, eId, inputId, msg]) => {
+          if (!v(inputId)) { setErr(fId, eId, msg); ok = false; } else clearErr(fId, eId);
+        });
+      }
+
+      if (s === 4) {
+        [
+          ['f-address',  'e-address',  'address',     'Street address is required.'],
+          ['f-city',     'e-city',     'city',        'City / Town is required.'],
+          ['f-postal',   'e-postal',   'postal_code', 'Postal code is required.'],
+          ['f-province', 'e-province', 'province',    'Please select a province.'],
+          ['f-district', 'e-district', 'district',    'Please select a district.'],
+        ].forEach(([fId, eId, inputId, msg]) => {
+          if (!v(inputId)) { setErr(fId, eId, msg); ok = false; } else clearErr(fId, eId);
+        });
+      }
+
+      if (s === 5) {
+        const termsChecked = document.getElementById('terms').checked;
+        const termsErr     = document.getElementById('e-terms');
+        if (!termsChecked) {
+          if (termsErr) termsErr.textContent = 'You must accept the Terms of Service to register.';
+          ok = false;
+        } else {
+          if (termsErr) termsErr.textContent = '';
+        }
+      }
+
+      return ok;
+    }
+
+    // Auto-clear field errors when the user changes a value
+    document.querySelectorAll('.inp, .sel, .txta').forEach(function (el) {
+      el.addEventListener('change', function () {
+        const field = this.closest('.field');
+        if (field) {
+          field.classList.remove('has-err');
+          const errSpan = field.querySelector('.field-err');
+          if (errSpan) errSpan.textContent = '';
+        }
+      });
+    });
+
+    /* ──────────────────────────────────────────────────────
+       PASSWORD STRENGTH METER
+    ────────────────────────────────────────────────────── */
+    const PWLEVELS = [
+      { label: 'Too short',  color: '#e53935', pct: '12%'  },
+      { label: 'Weak',       color: '#ff8c42', pct: '32%'  },
+      { label: 'Fair',       color: '#f5c842', pct: '58%'  },
+      { label: 'Good',       color: '#4caf50', pct: '80%'  },
+      { label: 'Strong 💪',  color: '#00c07a', pct: '100%' },
+    ];
+
+    document.getElementById('password').addEventListener('input', function () {
+      const pw      = this.value;
+      const wrapper = document.getElementById('pw-strength');
+      if (!pw) { wrapper.classList.remove('visible'); return; }
+      wrapper.classList.add('visible');
+      let score = 0;
+      if (pw.length >= 8)           score++;
+      if (pw.length >= 12)          score++;
+      if (/[A-Z]/.test(pw))         score++;
+      if (/[0-9]/.test(pw))         score++;
+      if (/[^A-Za-z0-9]/.test(pw))  score++;
+      const lvl = Math.min(score, 4);
+      document.getElementById('pw-bar').style.cssText =
+        `width:${PWLEVELS[lvl].pct};background:${PWLEVELS[lvl].color}`;
+      const lblEl = document.getElementById('pw-lbl');
+      lblEl.textContent = PWLEVELS[lvl].label;
+      lblEl.style.color = PWLEVELS[lvl].color;
+    });
+
+    /* ──────────────────────────────────────────────────────
+       EYE (SHOW / HIDE PASSWORD) TOGGLE
+    ────────────────────────────────────────────────────── */
+    document.querySelectorAll('.eye-btn').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        const input   = document.getElementById(this.dataset.target);
+        const showing = input.type === 'password';
+        input.type    = showing ? 'text' : 'password';
+        this.querySelector('.eye-open').style.display  = showing ? 'none' : '';
+        this.querySelector('.eye-closed').style.display = showing ? ''   : 'none';
+        this.setAttribute('aria-pressed', showing ? 'true' : 'false');
+      });
+    });
+
+    /* ──────────────────────────────────────────────────────
+       FILE UPLOAD DRAG & DROP ZONES
+    ────────────────────────────────────────────────────── */
+    function setupUpload(zoneId, inputId, previewId) {
+      const zone    = document.getElementById(zoneId);
+      const input   = document.getElementById(inputId);
+      const preview = document.getElementById(previewId);
+
+      zone.addEventListener('dragover', function (e) {
+        e.preventDefault(); zone.classList.add('drag-over');
+      });
+      zone.addEventListener('dragleave', function () {
+        zone.classList.remove('drag-over');
+      });
+      zone.addEventListener('drop', function (e) {
+        e.preventDefault(); zone.classList.remove('drag-over');
+        if (e.dataTransfer.files.length) {
+          try {
+            const dt = new DataTransfer();
+            dt.items.add(e.dataTransfer.files[0]);
+            input.files = dt.files;
+          } catch (_) {}
+          showFilePreview(e.dataTransfer.files[0], preview);
+        }
+      });
+      input.addEventListener('change', function () {
+        if (input.files.length) showFilePreview(input.files[0], preview);
+      });
+    }
+
+    function showFilePreview(file, previewEl) {
+      if (file.size > 5 * 1024 * 1024) {
+        previewEl.innerHTML = '<span style="color:#ff7a7a">⚠ File too large — max 5 MB</span>';
+        return;
+      }
+      if (file.type.startsWith('image/')) {
+        const reader = new FileReader();
+        reader.onload = function (e) {
+          previewEl.innerHTML =
+            `<img src="${e.target.result}" alt="Preview"/> <span>✔ ${file.name}</span>`;
+        };
+        reader.readAsDataURL(file);
+      } else {
+        previewEl.innerHTML = `<span>📄 ✔ ${file.name}</span>`;
+      }
+    }
+
+    setupUpload('uz-nic',    'nic_photo',    'pv-nic');
+    setupUpload('uz-selfie', 'selfie_photo', 'pv-selfie');
+
+    /* ──────────────────────────────────────────────────────
+       ALERT HELPERS
+       Uses .is-visible CSS class (not the .hidden attribute)
+       so alerts render correctly with display:flex styling.
+    ────────────────────────────────────────────────────── */
+    function showAlert(type, msg) {
+      const errEl = document.getElementById('reg-error');
+      const sucEl = document.getElementById('reg-success');
+      // Hide both first
+      errEl.classList.remove('is-visible');
+      sucEl.classList.remove('is-visible');
+      if (type === 'error') {
+        document.getElementById('reg-error-text').textContent = msg;
+        errEl.classList.add('is-visible');
+      } else {
+        document.getElementById('reg-success-text').textContent = msg;
+        sucEl.classList.add('is-visible');
+      }
+    }
+
+    function hideAlerts() {
+      document.getElementById('reg-error').classList.remove('is-visible');
+      document.getElementById('reg-success').classList.remove('is-visible');
+    }
+
+    /* ──────────────────────────────────────────────────────
+       FORM SUBMISSION
+       Sends multipart/form-data to register_api.php.
+       On API success → immediately redirect to Moodle dashboard.
+    ────────────────────────────────────────────────────── */
+    async function handleSubmit() {
+      // Re-validate step 5 before submitting
+      if (!validateStep(TOTAL_STEPS)) return;
+
+      const btn   = document.getElementById('reg-primary');
+      const lbl   = document.getElementById('reg-primary-lbl');
+      const arrow = document.getElementById('reg-primary-arrow');
+      const spin  = document.getElementById('reg-spin');
+
+      // Build FormData from all fields
+      const fd   = new FormData();
+      const fields = [
+        'firstname', 'lastname', 'email', 'password',
+        'phone', 'whatsapp', 'dob', 'gender', 'nic',
+        'school', 'grade', 'stream', 'medium',
+        'guardian_name', 'guardian_contact',
+        'address', 'city', 'postal_code', 'province', 'district',
+      ];
+      fields.forEach(function (id) {
+        const el = document.getElementById(id);
+        if (el) fd.append(id, el.value.trim());
+      });
+
+      // Attach optional file uploads
+      const nicFile    = document.getElementById('nic_photo').files[0];
+      const selfieFile = document.getElementById('selfie_photo').files[0];
+      if (nicFile)    fd.append('nic_photo',    nicFile);
+      if (selfieFile) fd.append('selfie_photo', selfieFile);
+
+      // Show loading state
+      btn.disabled    = true;
+      lbl.textContent = 'Creating Account…';
+      arrow.style.display = 'none';
+      spin.style.display  = '';
+      hideAlerts();
+
+      try {
+        const response = await fetch('http://lmstny.free.nf/moodle/register_api.php', { method: 'POST', body: fd });
+        const data     = await response.json().catch(() => ({}));
+
+        if (data.success) {
+          // ✅ SUCCESS — show message then redirect immediately to Moodle
+          const firstName = (document.getElementById('firstname').value || '').trim();
+          showAlert('success',
+            `✅ Account created for ${firstName}! Your Moodle username: ${data.username}. Redirecting to your dashboard…`
+          );
+          // Redirect to Moodle after a brief moment so the user sees the message
+          setTimeout(function () {
+            window.location.href = REDIRECT_URL;
+          }, 1800);
+
+        } else {
+          // ❌ API returned an error message
+          showAlert('error', data.message || 'Registration failed. Please review your details and try again.');
+          btn.disabled        = false;
+          lbl.textContent     = 'Create Account';
+          arrow.style.display = 'none';
+          spin.style.display  = 'none';
+          window.scrollTo({
+            top: document.querySelector('.reg-card').offsetTop - 60,
+            behavior: 'smooth'
+          });
+        }
+
+      } catch (networkErr) {
+        // ❌ Network / fetch error
+        showAlert('error', 'Could not connect to the server. Please check your internet connection and try again.');
+        btn.disabled        = false;
+        lbl.textContent     = 'Create Account';
+        arrow.style.display = 'none';
+        spin.style.display  = 'none';
+        console.error('[EduElite] Registration fetch error:', networkErr);
+      }
+    }
+
+    /* ──────────────────────────────────────────────────────
+       INITIALISE
+    ────────────────────────────────────────────────────── */
+    refreshNav(); // Set correct button label & Back visibility on load
+
+  }); // end DOMContentLoaded
+  </script>
+
+</body>
+</html>
